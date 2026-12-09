@@ -14,7 +14,7 @@
 html,body{margin:0;background:#EEF0F2;color:#1A1A1A}
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-.ko-soft{text-shadow:none!important}
+.ko-soft{text-shadow:none!important;-webkit-text-stroke:0.3px currentColor;paint-order:stroke fill}
 .resume-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1.5px solid #1A1A1A;border-radius:999px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;color:#1A1A1A;background:transparent;transition:background .15s,color .15s}
 .resume-btn:hover,.resume-btn:focus-visible{background:#1A1A1A;color:#FAF9F6}
 @media (max-width:560px){.nav-row{gap:12px!important}.nav-row nav{gap:10px!important;font-size:11px!important}.resume-btn{padding:6px 11px;font-size:11px;gap:5px}}
@@ -1445,7 +1445,7 @@ html.cat-lock{overflow:hidden}
 <body>
 <div id="page" style="position:relative;min-height:100vh;color:#1A1A1A;font-family:'Archivo',sans-serif;overflow-x:hidden;isolation:isolate;background-color:#EEF0F2">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-    <filter id="ink" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="6" result="t"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="t" scale="1.87" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap><feGaussianBlur in="d" stdDeviation="0.10"></feGaussianBlur></filter>
+    <filter id="ink" x="-2%" y="-2%" width="104%" height="104%"><feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="2" seed="6" result="t"></feTurbulence><feDisplacementMap in="SourceGraphic" in2="t" scale="0.9" xChannelSelector="R" yChannelSelector="G" result="d"></feDisplacementMap><feGaussianBlur in="d" stdDeviation="0.05"></feGaussianBlur></filter>
   </svg>
 
   <!-- paper: lighting, fibers, grain -->
