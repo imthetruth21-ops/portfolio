@@ -12,6 +12,11 @@
 <style>
 *{box-sizing:border-box}
 html,body{margin:0;background:#EEF0F2;color:#1A1A1A}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.resume-btn{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border:1.5px solid #1A1A1A;border-radius:999px;font-family:'IBM Plex Mono',monospace;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;white-space:nowrap;color:#1A1A1A;background:transparent;transition:background .15s,color .15s}
+.resume-btn:hover,.resume-btn:focus-visible{background:#1A1A1A;color:#FAF9F6}
+@media (max-width:560px){.nav-row{gap:12px!important}.nav-row nav{gap:10px!important;font-size:11px!important}.resume-btn{padding:6px 11px;font-size:11px;gap:5px}}
 a{color:#1A1A1A;text-decoration:none}
 a:hover{color:#E62E2D}
 
@@ -29,7 +34,9 @@ a:hover{color:#E62E2D}
 .js #receipt-print{transform:translateY(-101%)}
 .js #receipt-print.printed{transform:translateY(0)}
 /* Narrow screens: stack the hero, keep the printer slot inside the viewport */
-@media (max-width:720px){.hero-grid{grid-template-columns:minmax(0,1fr)!important}.hero-grid aside{max-width:320px}.receipt-slot{max-width:100%}}
+@media (max-width:900px){.hero-grid{grid-template-columns:minmax(0,1fr)!important}.hero-name{font-size:clamp(64px,12.5vw,210px)!important}.hero-grid aside{justify-self:start;width:100%;max-width:340px}}
+@media (max-width:720px){.receipt-slot{max-width:100%}}
+@media (max-width:380px){.nav-row{gap:8px!important}.nav-row nav{gap:7px!important;font-size:10px!important;letter-spacing:0!important}.resume-btn{padding:6px 8px;font-size:10px;gap:4px}}
 @media print{.js #receipt-print{transform:none!important}}
 /* ───────── Exhibition catalogue (project detail modal) ───────── */
 .ticket-wrap{cursor:pointer;position:relative}
@@ -1449,9 +1456,10 @@ html.cat-lock{overflow:hidden}
 
     <!-- NAV -->
     <header style="max-width:1440px;margin:0 auto;padding:22px clamp(20px,4vw,56px) 0">
-      <div style="display:flex;align-items:center;justify-content:space-between;gap:24px">
-        <a href="#top" style="font-weight:600;font-size:16px;letter-spacing:-0.01em">YEOJIN HONG</a>
+      <div class="nav-row" style="display:flex;align-items:center;justify-content:space-between;gap:24px">
+        <a class="resume-btn" href="https://drive.google.com/file/d/1lL3oqFpLLl2nqMJJ7qBLno1Dp7Y0yn7b/view?usp=sharing" target="_blank" rel="noopener noreferrer">Resume <span aria-hidden="true">↗</span></a>
         <nav style="display:flex;gap:clamp(16px,3vw,40px);font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:0.04em;text-transform:uppercase">
+          <a href="#receipt-paper">About</a>
           <a href="#projects">Projects</a>
           <a href="#archive">Archive</a>
           <a href="#contact">Contact</a>
@@ -1462,13 +1470,13 @@ html.cat-lock{overflow:hidden}
 
     <!-- HERO -->
     <section id="top" style="max-width:1440px;margin:0 auto;padding:clamp(20px,2.4vw,28px) clamp(20px,4vw,56px) clamp(16px,1.6vw,22px)">
-      <div class="hero-grid" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:clamp(28px,5vw,72px);align-items:end">
+      <div class="hero-grid" style="display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:end">
         <div style="display:flex;flex-direction:column;gap:clamp(12px,1.2vw,16px)">
           <span style="font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase">Portfolio Exhibition — Vol. 01 · 2026</span>
-          <h1 style="margin:0;font-weight:650;font-size:clamp(64px,12.5vw,210px);line-height:0.9;letter-spacing:-0.055em">Yeojin Hong</h1>
+          <h1 class="hero-name" style="margin:0;font-weight:650;font-size:clamp(64px,min(12.5vw,calc((min(100vw,1440px) - 2*clamp(20px,4vw,56px) - 348px)/5.3)),210px);white-space:nowrap;line-height:0.9;letter-spacing:-0.055em">Yeojin Hong</h1>
           <p style="margin:0;font-weight:500;font-size:clamp(16px,1.5vw,21px);letter-spacing:-0.01em">Spatial &amp; 3D Designer — Pop-up &amp; Art Directing</p>
           <p style="margin:2px 0 0;max-width:30em;font-weight:500;font-size:clamp(20px,2.1vw,30px);line-height:1.45;letter-spacing:-0.025em;color:rgba(26,26,26,0.86);word-break:keep-all;text-wrap:balance">일상의 경계를 넘어,<br><span style="display:inline-block;text-wrap:balance">브랜드만의 고유한 감각 속으로 이끄는 공간을 만듭니다.</span></p>
-          <p style="margin:6px 0 0;max-width:44em;font-weight:400;font-size:clamp(14.5px,1.2vw,17px);line-height:1.7;letter-spacing:-0.01em;color:#4a4a4a;word-break:keep-all;text-wrap:pretty">소비자 트렌드를 읽는 F&amp;B 감각과 정밀한 3D 설계 역량을 바탕으로, 전용 오브제와 동선 디테일을 집요하게 다듬어 방문객에게는 완벽한 몰입을, 브랜드에게는 머물고 싶은 공간의 가치를 선물합니다.</p>
+          <p style="margin:6px 0 0;max-width:44em;font-weight:400;font-size:clamp(14.5px,1.2vw,17px);line-height:1.7;letter-spacing:-0.01em;color:#4a4a4a;word-break:keep-all;text-wrap:pretty">소비자 트렌드를 읽는 F&amp;B 감각과 정밀한 3D 설계 역량을 바탕으로, 전용 오브제와 체류 시간을 늘리는 동선 디테일을 집요하게 다듬어 방문객에게는 깊은 몰입을, 브랜드에게는 머물고 싶은 공간의 가치를 선물합니다.</p>
         </div>
 
         <aside style="border:1.5px solid #1A1A1A;font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.04em;position:relative">
@@ -1476,11 +1484,11 @@ html.cat-lock{overflow:hidden}
             <span style="font-family:'Archivo',sans-serif;font-weight:800;font-size:26px;letter-spacing:-0.02em">ADMIT ONE</span>
             <span style="color:#E62E2D;font-weight:600">●</span>
           </div>
-          <div style="padding:12px 18px;display:grid;grid-template-columns:auto 1fr;gap:6px 14px;text-transform:uppercase">
-            <span>Pass No.</span><span style="font-weight:600;text-align:right">2026-YJ</span>
-            <span>Holder</span><span style="text-align:right">Visitor</span>
-            <span>Gate</span><span style="text-align:right">Spatial / 3D</span>
-            <span>Valid</span><span style="text-align:right">2024 — 2026</span>
+          <div style="padding:12px 18px;display:grid;grid-template-columns:auto 1fr;gap:10px 14px;text-transform:uppercase">
+            <span style="white-space:nowrap">Designer</span><span style="font-weight:600;text-align:right;word-break:keep-all;text-wrap:balance;line-height:1.5">홍여진 · 공간·3D 디자이너</span>
+            <span style="white-space:nowrap">Identity</span><span style="text-align:right;word-break:keep-all;text-wrap:balance;line-height:1.5">F&amp;B 소비자 감각 × 3D 공간 설계</span>
+            <span style="white-space:nowrap">Craft</span><span style="text-align:right;word-break:keep-all;text-wrap:balance;line-height:1.5">전용 오브제 · 체류 시간을 늘리는 동선 설계</span>
+            <span style="white-space:nowrap">Promise</span><span style="text-align:right;word-break:keep-all;text-wrap:balance;line-height:1.5">방문객의 깊은 몰입 · 브랜드 공간 가치 상승</span>
           </div>
           <div style="position:relative;height:0;border-top:1.5px dashed #1A1A1A;margin:4px 0">
             <span style="position:absolute;left:-1.5px;top:-11px;width:11px;height:22px;overflow:hidden"><span style="position:absolute;left:-11px;top:0;width:22px;height:22px;border-radius:50%;background:#EEF0F2;border:1.5px solid #1A1A1A"></span></span>
@@ -1488,7 +1496,7 @@ html.cat-lock{overflow:hidden}
           </div>
           <div style="padding:12px 18px 14px">
             <div style="height:40px;background:repeating-linear-gradient(90deg,#1A1A1A 0 2px,transparent 2px 4px,#1A1A1A 4px 5px,transparent 5px 8px,#1A1A1A 8px 11px,transparent 11px 12px,#1A1A1A 12px 13px,transparent 13px 16px,#1A1A1A 16px 18px,transparent 18px 19px,#1A1A1A 19px 20px,transparent 20px 23px)"></div>
-            <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10px;letter-spacing:0.12em"><span>0 2026 0711 YJ</span><span>KHU</span></div>
+            <div style="display:flex;justify-content:space-between;margin-top:6px;font-size:10px;letter-spacing:0.12em"><span>AutoCAD · SketchUp · D5</span><span>KHU</span></div>
           </div>
         </aside>
       </div>
